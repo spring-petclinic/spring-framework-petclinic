@@ -4,12 +4,12 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.samples.petclinic.config.MvcCoreConfig;
-import org.springframework.samples.petclinic.config.MvcTestConfig;
+import org.springframework.samples.petclinic.service.ClinicService;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.context.junit.jupiter.web.SpringJUnitWebConfig;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import org.springframework.web.servlet.HandlerExceptionResolver;
-import org.springframework.web.servlet.handler.SimpleMappingExceptionResolver;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
@@ -19,16 +19,22 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
  *
  * @author Colin But
  */
-@SpringJUnitWebConfig({ MvcCoreConfig.class, MvcTestConfig.class })
-public class CrashControllerTests {
+@SpringJUnitWebConfig(MvcCoreConfig.class)
+@MockitoBean(types = ClinicService.class)
+class CrashControllerTests {
 
-    @Autowired
-    private CrashController crashController;
+    private final CrashController crashController;
 
-    @Autowired
-    private HandlerExceptionResolver handlerExceptionResolver;
+    private final HandlerExceptionResolver handlerExceptionResolver;
 
     private MockMvc mockMvc;
+
+    @Autowired
+    CrashControllerTests(CrashController crashController,
+                         HandlerExceptionResolver handlerExceptionResolver) {
+        this.crashController = crashController;
+        this.handlerExceptionResolver = handlerExceptionResolver;
+    }
 
     @BeforeEach
     void setup() {

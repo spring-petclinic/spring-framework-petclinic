@@ -8,10 +8,10 @@ import org.springframework.http.MediaType;
 import org.springframework.http.converter.json.JacksonJsonHttpMessageConverter;
 import org.springframework.http.converter.xml.Jaxb2RootElementHttpMessageConverter;
 import org.springframework.samples.petclinic.config.MvcCoreConfig;
-import org.springframework.samples.petclinic.config.MvcTestConfig;
 import org.springframework.samples.petclinic.model.Specialty;
 import org.springframework.samples.petclinic.model.Vet;
 import org.springframework.samples.petclinic.service.ClinicService;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.context.junit.jupiter.web.SpringJUnitWebConfig;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.ResultActions;
@@ -26,16 +26,20 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 /**
  * Test class for the {@link VetController}
  */
-@SpringJUnitWebConfig({ MvcCoreConfig.class, MvcTestConfig.class })
-public class VetControllerTests {
+@SpringJUnitWebConfig(MvcCoreConfig.class)
+class VetControllerTests {
 
-    @Autowired
-    private VetController vetController;
+    private final VetController vetController;
 
-    @Autowired
-    private ClinicService clinicService;
+    private final ClinicService clinicService;
 
     private MockMvc mockMvc;
+
+    @Autowired
+    VetControllerTests(VetController vetController, @MockitoBean ClinicService clinicService) {
+        this.vetController = vetController;
+        this.clinicService = clinicService;
+    }
 
     @BeforeEach
     void setup() {
