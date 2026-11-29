@@ -10,6 +10,7 @@ import org.springframework.http.converter.xml.Jaxb2RootElementHttpMessageConvert
 import org.springframework.samples.petclinic.model.Specialty;
 import org.springframework.samples.petclinic.model.Vet;
 import org.springframework.samples.petclinic.service.ClinicService;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.context.junit.jupiter.web.SpringJUnitWebConfig;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.ResultActions;
@@ -23,16 +24,20 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 /**
  * Test class for the {@link VetController}
  */
-@SpringJUnitWebConfig(locations = {"classpath:spring/mvc-core-config.xml", "classpath:spring/mvc-test-config.xml"})
+@SpringJUnitWebConfig(locations = "classpath:spring/mvc-core-config.xml")
 class VetControllerTests {
 
-    @Autowired
-    private VetController vetController;
+    private final VetController vetController;
 
-    @Autowired
-    private ClinicService clinicService;
+    private final ClinicService clinicService;
 
     private MockMvc mockMvc;
+
+    @Autowired
+    VetControllerTests(VetController vetController, @MockitoBean ClinicService clinicService) {
+        this.vetController = vetController;
+        this.clinicService = clinicService;
+    }
 
     @BeforeEach
     void setup() {
