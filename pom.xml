@@ -28,7 +28,7 @@
         <!-- For framework compatibility, refer to the Spring Boot Dependencies BOM and to the gradle.properties -->
         <!-- https://github.com/spring-projects/spring-boot/blob/main/spring-boot-project/spring-boot-dependencies/build.gradle -->
         <!-- https://github.com/spring-projects/spring-boot/blob/main/gradle.properties -->
-        <spring-framework.version>7.0.10</spring-framework.version>
+        <spring-framework.version>7.1.0</spring-framework.version>
 
         <!-- Web dependencies -->
         <webjars-bootstrap.version>5.3.8</webjars-bootstrap.version> <!-- Report bootstrap version to the footer.tag -->
@@ -46,7 +46,7 @@
         <jpa-api.version>3.2.0</jpa-api.version>
 
         <!-- Persistence -->
-        <spring-data.version>2026.0.1</spring-data.version>
+        <spring-data.version>2026.1.0</spring-data.version>
         <hibernate.version>7.4.14.Final</hibernate.version>
         <hibernate-validator.version>9.1.4.Final</hibernate-validator.version>
         <hsqldb.version>2.7.4</hsqldb.version>
@@ -70,7 +70,7 @@
 
         <!-- Others -->
         <jackson.version>3.2.3</jackson.version>
-        <aspectj.version>1.9.25.1</aspectj.version>
+        <aspectj.version>1.9.27</aspectj.version>
 
         <!-- Maven plugins -->
         <jetty-maven-plugin.version>11.0.26</jetty-maven-plugin.version>

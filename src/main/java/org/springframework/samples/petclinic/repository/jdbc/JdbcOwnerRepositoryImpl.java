@@ -120,9 +120,8 @@ public class JdbcOwnerRepositoryImpl implements OwnerRepository {
 
     @Override
     public void save(Owner owner) {
-        BeanPropertySqlParameterSource parameterSource = new BeanPropertySqlParameterSource(owner);
         if (owner.isNew()) {
-            Number newKey = this.insertOwner.executeAndReturnKey(parameterSource);
+            Number newKey = this.insertOwner.executeAndReturnKey(new BeanPropertySqlParameterSource(owner));
             owner.setId(newKey.intValue());
         } else {
             this.jdbcClient.sql("""
@@ -130,7 +129,7 @@ public class JdbcOwnerRepositoryImpl implements OwnerRepository {
                     SET first_name=:firstName, last_name=:lastName, address=:address, city=:city, telephone=:telephone
                     WHERE id=:id
                     """)
-                .paramSource(parameterSource)
+                .paramSource(owner)
                 .update();
         }
     }
