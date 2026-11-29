@@ -5,6 +5,8 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
+import org.springframework.http.converter.json.JacksonJsonHttpMessageConverter;
+import org.springframework.http.converter.xml.Jaxb2RootElementHttpMessageConverter;
 import org.springframework.samples.petclinic.config.MvcCoreConfig;
 import org.springframework.samples.petclinic.config.MvcTestConfig;
 import org.springframework.samples.petclinic.model.Specialty;
@@ -37,7 +39,9 @@ public class VetControllerTests {
 
     @BeforeEach
     void setup() {
-        this.mockMvc = MockMvcBuilders.standaloneSetup(vetController).build();
+        this.mockMvc = MockMvcBuilders.standaloneSetup(vetController)
+            .setMessageConverters(new JacksonJsonHttpMessageConverter(), new Jaxb2RootElementHttpMessageConverter())
+            .build();
 
         Vet james = new Vet();
         james.setFirstName("James");

@@ -51,19 +51,18 @@ import static java.util.Objects.requireNonNull;
 public class SharedJpaConfig {
 
     @Bean
-    public EntityManagerFactory entityManagerFactory(DataSource dataSource, Environment env) {
+    public LocalContainerEntityManagerFactoryBean entityManagerFactory(DataSource dataSource, JpaVendorAdapter jpaVendorAdapter) {
         LocalContainerEntityManagerFactoryBean em = new LocalContainerEntityManagerFactoryBean();
         em.setDataSource(dataSource);
         // gDickens: BOTH Persistence Unit and Packages to Scan are NOT compatible, persistenceUnit will win
         em.setPersistenceUnitName("petclinic");
         em.setPackagesToScan("org.springframework.samples.petclinic");
-        em.setJpaVendorAdapter(jpaVendorAdaper(env));
-        em.afterPropertiesSet();
-        return em.getObject();
+        em.setJpaVendorAdapter(jpaVendorAdapter);
+        return em;
     }
 
     @Bean
-    public JpaVendorAdapter jpaVendorAdaper(Environment env) {
+    public JpaVendorAdapter jpaVendorAdapter(Environment env) {
         HibernateJpaVendorAdapter vendorAdapter = new HibernateJpaVendorAdapter();
         // the 'database' parameter refers to the database dialect being used.
     	// By default, Hibernate will use a 'HSQL' dialect because 'jpa.database' has been set to 'HSQL'
@@ -74,14 +73,12 @@ public class SharedJpaConfig {
     }
 
     @Bean(name="transactionManager")
-    public JpaTransactionManager jpaTransactionManager(DataSource dataSource, Environment env) {
-        JpaTransactionManager jpaTransactionManager = new JpaTransactionManager();
-        jpaTransactionManager.setEntityManagerFactory(entityManagerFactory(dataSource, env));
-        return jpaTransactionManager;
+    public JpaTransactionManager jpaTransactionManager(EntityManagerFactory entityManagerFactory) {
+        return new JpaTransactionManager(entityManagerFactory);
     }
 
     @Bean
-    public PersistenceExceptionTranslationPostProcessor persistenceExceptionTranslationPostProcessor() {
+    public static PersistenceExceptionTranslationPostProcessor persistenceExceptionTranslationPostProcessor() {
     	return new PersistenceExceptionTranslationPostProcessor();
     }
 

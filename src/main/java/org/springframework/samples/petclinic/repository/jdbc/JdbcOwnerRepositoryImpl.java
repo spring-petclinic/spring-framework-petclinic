@@ -15,7 +15,6 @@
  */
 package org.springframework.samples.petclinic.repository.jdbc;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.jdbc.core.BeanPropertyRowMapper;
 import org.springframework.jdbc.core.namedparam.BeanPropertySqlParameterSource;
@@ -52,7 +51,6 @@ public class JdbcOwnerRepositoryImpl implements OwnerRepository {
 
     private final SimpleJdbcInsert insertOwner;
 
-    @Autowired
     public JdbcOwnerRepositoryImpl(DataSource dataSource, JdbcClient jdbcClient) {
 
         this.insertOwner = new SimpleJdbcInsert(dataSource)
@@ -122,9 +120,8 @@ public class JdbcOwnerRepositoryImpl implements OwnerRepository {
 
     @Override
     public void save(Owner owner) {
-        BeanPropertySqlParameterSource parameterSource = new BeanPropertySqlParameterSource(owner);
         if (owner.isNew()) {
-            Number newKey = this.insertOwner.executeAndReturnKey(parameterSource);
+            Number newKey = this.insertOwner.executeAndReturnKey(new BeanPropertySqlParameterSource(owner));
             owner.setId(newKey.intValue());
         } else {
             this.jdbcClient.sql("""
@@ -132,7 +129,7 @@ public class JdbcOwnerRepositoryImpl implements OwnerRepository {
                     SET first_name=:firstName, last_name=:lastName, address=:address, city=:city, telephone=:telephone
                     WHERE id=:id
                     """)
-                .paramSource(parameterSource)
+                .paramSource(owner)
                 .update();
         }
     }

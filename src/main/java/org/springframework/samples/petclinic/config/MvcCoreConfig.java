@@ -37,6 +37,8 @@ import org.springframework.context.annotation.Description;
 import org.springframework.context.support.ReloadableResourceBundleMessageSource;
 import org.springframework.format.FormatterRegistry;
 import org.springframework.http.MediaType;
+import org.springframework.http.converter.HttpMessageConverters;
+import org.springframework.http.converter.xml.Jaxb2RootElementHttpMessageConverter;
 import org.springframework.samples.petclinic.service.ClinicService;
 import org.springframework.samples.petclinic.web.PetTypeFormatter;
 import org.springframework.web.servlet.HandlerExceptionResolver;
@@ -73,6 +75,11 @@ public class MvcCoreConfig implements WebMvcConfigurer {
 			ContentNegotiationConfigurer configurer) {
 		configurer.ignoreAcceptHeader(false);
 		configurer.defaultContentType(MediaType.TEXT_HTML);
+	}
+
+	@Override
+	public void configureMessageConverters(HttpMessageConverters.ServerBuilder builder) {
+		builder.withXmlConverter(new Jaxb2RootElementHttpMessageConverter());
 	}
 
 	@Override
