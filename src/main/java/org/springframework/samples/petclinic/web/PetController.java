@@ -15,7 +15,6 @@
  */
 package org.springframework.samples.petclinic.web;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.samples.petclinic.model.Owner;
 import org.springframework.samples.petclinic.model.Pet;
 import org.springframework.samples.petclinic.model.PetType;
@@ -43,7 +42,6 @@ public class PetController {
     private static final String VIEWS_PETS_CREATE_OR_UPDATE_FORM = "pets/createOrUpdatePetForm";
     private final ClinicService clinicService;
 
-    @Autowired
     public PetController(ClinicService clinicService) {
         this.clinicService = clinicService;
     }
@@ -53,14 +51,9 @@ public class PetController {
         return this.clinicService.findPetTypes();
     }
 
-    @ModelAttribute("owner")
+    @ModelAttribute(name = "owner", binding = false)
     public Owner findOwner(@PathVariable("ownerId") int ownerId) {
         return this.clinicService.findOwnerById(ownerId);
-    }
-
-    @InitBinder("owner")
-    public void initOwnerBinder(WebDataBinder dataBinder) {
-        dataBinder.setDisallowedFields("id");
     }
 
     @InitBinder("pet")

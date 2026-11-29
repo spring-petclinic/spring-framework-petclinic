@@ -20,7 +20,6 @@ import java.util.Map;
 
 import jakarta.validation.Valid;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.samples.petclinic.model.Owner;
 import org.springframework.samples.petclinic.service.ClinicService;
 import org.springframework.stereotype.Controller;
@@ -42,15 +41,13 @@ public class OwnerController {
     private static final String VIEWS_OWNER_CREATE_OR_UPDATE_FORM = "owners/createOrUpdateOwnerForm";
     private final ClinicService clinicService;
 
-
-    @Autowired
     public OwnerController(ClinicService clinicService) {
         this.clinicService = clinicService;
     }
 
     @InitBinder
     public void setAllowedFields(WebDataBinder dataBinder) {
-        dataBinder.setDisallowedFields("id");
+        dataBinder.setAllowedFields("firstName", "lastName", "address", "city", "telephone");
     }
 
     @GetMapping(value = "/owners/new")
