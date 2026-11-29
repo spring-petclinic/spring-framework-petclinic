@@ -9,6 +9,7 @@ import org.springframework.samples.petclinic.model.Owner;
 import org.springframework.samples.petclinic.model.Pet;
 import org.springframework.samples.petclinic.model.PetType;
 import org.springframework.samples.petclinic.service.ClinicService;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.context.junit.jupiter.web.SpringJUnitWebConfig;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
@@ -23,22 +24,28 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
  *
  * @author Colin But
  */
-@SpringJUnitWebConfig(locations = {"classpath:spring/mvc-core-config.xml", "classpath:spring/mvc-test-config.xml"})
+@SpringJUnitWebConfig(locations = "classpath:spring/mvc-core-config.xml")
 class PetControllerTests {
 
     private static final int TEST_OWNER_ID = 1;
     private static final int TEST_PET_ID = 1;
 
-    @Autowired
-    private PetController petController;
+    private final PetController petController;
 
-    @Autowired
-    private FormattingConversionServiceFactoryBean formattingConversionServiceFactoryBean;
+    private final FormattingConversionServiceFactoryBean formattingConversionServiceFactoryBean;
 
-    @Autowired
-    private ClinicService clinicService;
+    private final ClinicService clinicService;
 
     private MockMvc mockMvc;
+
+    @Autowired
+    PetControllerTests(PetController petController,
+                       FormattingConversionServiceFactoryBean formattingConversionServiceFactoryBean,
+                       @MockitoBean ClinicService clinicService) {
+        this.petController = petController;
+        this.formattingConversionServiceFactoryBean = formattingConversionServiceFactoryBean;
+        this.clinicService = clinicService;
+    }
 
     @BeforeEach
     void setup() {

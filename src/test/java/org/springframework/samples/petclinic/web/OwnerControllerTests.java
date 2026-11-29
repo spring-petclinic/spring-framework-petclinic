@@ -6,6 +6,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.samples.petclinic.model.Owner;
 import org.springframework.samples.petclinic.service.ClinicService;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.context.junit.jupiter.web.SpringJUnitWebConfig;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
@@ -22,21 +23,24 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
  *
  * @author Colin But
  */
-
-@SpringJUnitWebConfig(locations = {"classpath:spring/mvc-test-config.xml", "classpath:spring/mvc-core-config.xml"})
+@SpringJUnitWebConfig(locations = "classpath:spring/mvc-core-config.xml")
 class OwnerControllerTests {
 
     private static final int TEST_OWNER_ID = 1;
 
-    @Autowired
-    private OwnerController ownerController;
+    private final OwnerController ownerController;
 
-    @Autowired
-    private ClinicService clinicService;
+    private final ClinicService clinicService;
 
     private MockMvc mockMvc;
 
     private Owner george;
+
+    @Autowired
+    OwnerControllerTests(OwnerController ownerController, @MockitoBean ClinicService clinicService) {
+        this.ownerController = ownerController;
+        this.clinicService = clinicService;
+    }
 
     @BeforeEach
     void setup() {

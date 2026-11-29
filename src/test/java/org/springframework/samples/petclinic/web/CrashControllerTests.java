@@ -3,6 +3,8 @@ package org.springframework.samples.petclinic.web;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.samples.petclinic.service.ClinicService;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.context.junit.jupiter.web.SpringJUnitWebConfig;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
@@ -16,16 +18,22 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
  *
  * @author Colin But
  */
-@SpringJUnitWebConfig(locations = {"classpath:spring/mvc-core-config.xml", "classpath:spring/mvc-test-config.xml"})
+@SpringJUnitWebConfig(locations = "classpath:spring/mvc-core-config.xml")
+@MockitoBean(types = ClinicService.class)
 class CrashControllerTests {
 
-    @Autowired
-    private CrashController crashController;
+    private final CrashController crashController;
 
-    @Autowired
-    private SimpleMappingExceptionResolver simpleMappingExceptionResolver;
+    private final SimpleMappingExceptionResolver simpleMappingExceptionResolver;
 
     private MockMvc mockMvc;
+
+    @Autowired
+    CrashControllerTests(CrashController crashController,
+                         SimpleMappingExceptionResolver simpleMappingExceptionResolver) {
+        this.crashController = crashController;
+        this.simpleMappingExceptionResolver = simpleMappingExceptionResolver;
+    }
 
     @BeforeEach
     void setup() {
