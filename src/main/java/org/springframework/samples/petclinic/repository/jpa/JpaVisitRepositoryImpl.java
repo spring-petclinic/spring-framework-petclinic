@@ -45,11 +45,12 @@ public class JpaVisitRepositoryImpl implements VisitRepository {
     }
 
     @Override
-    public void save(Visit visit) {
+    public Visit save(Visit visit) {
         if (visit.getId() == null) {
             this.em.persist(visit);
+            return visit;
         } else {
-            this.em.merge(visit);
+            return this.em.merge(visit);
         }
     }
 

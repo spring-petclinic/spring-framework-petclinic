@@ -44,6 +44,8 @@ public class ClinicServiceImpl implements ClinicService {
     private final OwnerRepository ownerRepository;
     private final VisitRepository visitRepository;
 
+    // Repository implementations are isolated by mutually exclusive Spring profiles (jdbc, jpa, spring-data-jpa)
+    @SuppressWarnings("java:S9352")
     public ClinicServiceImpl(PetRepository petRepository, VetRepository vetRepository, OwnerRepository ownerRepository, VisitRepository visitRepository) {
         this.petRepository = petRepository;
         this.vetRepository = vetRepository;

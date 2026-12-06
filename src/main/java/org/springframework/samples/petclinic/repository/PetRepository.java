@@ -52,8 +52,9 @@ public interface PetRepository {
      * Save a <code>Pet</code> to the data store, either inserting or updating it.
      *
      * @param pet the <code>Pet</code> to save
+     * @return the saved <code>Pet</code>
      * @see BaseEntity#isNew
      */
-    void save(Pet pet);
+    Pet save(Pet pet);
 
 }

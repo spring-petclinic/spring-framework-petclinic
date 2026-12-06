@@ -54,11 +54,12 @@ public class JpaPetRepositoryImpl implements PetRepository {
     }
 
     @Override
-    public void save(Pet pet) {
+    public Pet save(Pet pet) {
         if (pet.getId() == null) {
             this.em.persist(pet);
+            return pet;
         } else {
-            this.em.merge(pet);
+            return this.em.merge(pet);
         }
     }
 

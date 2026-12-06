@@ -119,7 +119,7 @@ public class JdbcOwnerRepositoryImpl implements OwnerRepository {
     }
 
     @Override
-    public void save(Owner owner) {
+    public Owner save(Owner owner) {
         if (owner.isNew()) {
             Number newKey = this.insertOwner.executeAndReturnKey(new BeanPropertySqlParameterSource(owner));
             owner.setId(newKey.intValue());
@@ -132,6 +132,7 @@ public class JdbcOwnerRepositoryImpl implements OwnerRepository {
                 .paramSource(owner)
                 .update();
         }
+        return owner;
     }
 
     public Collection<PetType> getPetTypes() {

@@ -35,9 +35,10 @@ public interface VisitRepository {
      * Save a <code>Visit</code> to the data store, either inserting or updating it.
      *
      * @param visit the <code>Visit</code> to save
+     * @return the saved <code>Visit</code>
      * @see BaseEntity#isNew
      */
-    void save(Visit visit);
+    Visit save(Visit visit);
 
     List<Visit> findByPetId(Integer petId);
 
