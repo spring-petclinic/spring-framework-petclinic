@@ -187,16 +187,21 @@ The following items should be installed in your system:
 
 ## Publishing a Docker image
 
-This application uses [Google Jib]([https://github.com/GoogleContainerTools/jib) to build an optimized Docker image
-into the [Docker Hub](https://cloud.docker.com/u/springcommunity/repository/docker/springcommunity/spring-framework-petclinic/)
+This application uses [Google Jib](https://github.com/GoogleContainerTools/jib) to build an optimized Docker image
+into the [Docker Hub](https://hub.docker.com/r/springcommunity/spring-framework-petclinic)
 repository.
-The [pom.xml](pom.xml) has been configured to publish the image with a the `springcommunity/spring-framework-petclinic` image name.
+The [pom.xml](pom.xml) has been configured to publish the image with the `springcommunity/spring-framework-petclinic` image name.
 
-Jib containerizes this WAR project by using the [distroless Jetty](https://github.com/GoogleContainerTools/distroless/tree/master/java/jetty) as a base image.
+Jib containerizes this WAR project using the official [Apache Tomcat 11](https://hub.docker.com/_/tomcat) image (`tomcat:11.0-jre21-temurin-noble`) for Jakarta EE 11 / Servlet 6.1 compatibility.
+
+Build the container image locally into your Docker daemon:
+```
+./mvnw jib:dockerBuild
+```
 
 Build and push the container image of Petclinic to the Docker Hub registry:
 ```
-mvn jib:build
+./mvnw jib:build
 ```
 
 
