@@ -475,10 +475,20 @@
                 <!-- See https://github.com/GoogleContainerTools/jib/tree/master/jib-maven-plugin -->
                 <configuration>
                     <from>
-                        <image>jetty:11.0-jdk17</image>
+                        <image>tomcat:11.0-jre21-temurin-noble</image>
                     </from>
                     <container>
-                        <entrypoint>java,-jar,/usr/local/jetty/start.jar</entrypoint>
+                        <appRoot>/usr/local/tomcat/webapps/ROOT</appRoot>
+                        <entrypoint>
+                            <entry>/usr/local/tomcat/bin/catalina.sh</entry>
+                            <entry>run</entry>
+                        </entrypoint>
+                        <environment>
+                            <CATALINA_OPTS>-XX:MaxRAMPercentage=75.0 -XX:+ExitOnOutOfMemoryError</CATALINA_OPTS>
+                        </environment>
+                        <ports>
+                            <port>8080</port>
+                        </ports>
                     </container>
                     <to>
                         <image>docker.io/${docker.image.prefix}/${project.artifactId}</image>
