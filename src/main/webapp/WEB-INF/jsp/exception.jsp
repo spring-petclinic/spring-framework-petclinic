@@ -1,5 +1,6 @@
 <%@ page session="false" trimDirectiveWhitespaces="true" %>
 <%@ taglib prefix="spring" uri="http://www.springframework.org/tags" %>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="petclinic" tagdir="/WEB-INF/tags" %>
 
 <petclinic:layout pageName="error">
@@ -9,6 +10,9 @@
 
     <h2>Something happened...</h2>
 
-    <p>${exception.message}</p>
+    <p><c:out value="${problem.status}"/> - <c:out value="${problem.title}"/></p>
+    <c:if test="${not empty problem.detail}">
+        <p><c:out value="${problem.detail}"/></p>
+    </c:if>
 
 </petclinic:layout>

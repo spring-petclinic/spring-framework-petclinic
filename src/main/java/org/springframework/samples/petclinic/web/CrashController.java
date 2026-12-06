@@ -23,8 +23,8 @@ import org.springframework.web.bind.annotation.GetMapping;
  *
  * @author Michael Isvy
  *         <p/>
- *         Also see how the bean of type 'SimpleMappingExceptionResolver' has been declared inside
- *         /WEB-INF/mvc-core-config.xml
+ *         Also see how RFC 9457 Problem Details and the HTML error view are configured in
+ *         {@link org.springframework.samples.petclinic.config.MvcCoreConfig#configureProblemDetails}
  */
 @Controller
 public class CrashController {

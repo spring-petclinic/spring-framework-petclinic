@@ -41,11 +41,10 @@ import org.springframework.http.converter.HttpMessageConverters;
 import org.springframework.http.converter.xml.Jaxb2RootElementHttpMessageConverter;
 import org.springframework.samples.petclinic.service.ClinicService;
 import org.springframework.samples.petclinic.web.PetTypeFormatter;
-import org.springframework.web.servlet.HandlerExceptionResolver;
+import org.springframework.web.servlet.ModelAndView;
 import org.springframework.web.servlet.config.annotation.*;
-import org.springframework.web.servlet.handler.SimpleMappingExceptionResolver;
 
-import java.util.List;
+import java.util.Map;
 
 /**
  * <p>
@@ -126,18 +125,16 @@ public class MvcCoreConfig implements WebMvcConfigurer {
 	}
 
 	/**
-	 * Resolves specific types of exceptions to corresponding logical view names
-	 * for error views.
+	 * Enables RFC 9457 Problem Details for unhandled exceptions, returning
+	 * {@code application/problem+json} to API clients and rendering
+	 * {@code WEB-INF/jsp/exception.jsp} with the appropriate HTTP status code
+	 * to browser clients.
 	 */
 	@Override
-	public void configureHandlerExceptionResolvers(
-			List<HandlerExceptionResolver> exceptionResolvers) {
-		SimpleMappingExceptionResolver exceptionResolver = new SimpleMappingExceptionResolver();
-		// results into 'WEB-INF/jsp/exception.jsp'
-		exceptionResolver.setDefaultErrorView("exception");
-		// needed otherwise exceptions won't be logged anywhere
-		exceptionResolver.setWarnLogCategory("warn");
-		exceptionResolvers.add(exceptionResolver);
+	public void configureProblemDetails(ProblemDetailsConfigurer configurer) {
+		configurer.renderUnhandledExceptions(true)
+			.viewResolver((request, problemDetail, errorResponse) ->
+				new ModelAndView("exception", Map.of("problem", problemDetail)));
 	}
 
     @Override
