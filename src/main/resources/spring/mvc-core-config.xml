@@ -65,6 +65,7 @@
         <!-- view name resolved using bean of type InternalResourceViewResolver (declared in mvc-view-config.xml) -->
         <property name="defaultErrorView" value="exception"/>
         <!-- results into 'WEB-INF/jsp/exception.jsp' -->
+        <property name="defaultStatusCode" value="500"/>
         <property name="warnLogCategory" value="warn"/>
         <!-- needed otherwise exceptions won't be logged anywhere -->
     </bean>

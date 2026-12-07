@@ -49,6 +49,6 @@ class CrashControllerTests {
             .andExpect(view().name("exception"))
             .andExpect(model().attributeExists("exception"))
             .andExpect(forwardedUrl("exception"))
-            .andExpect(status().isOk());
+            .andExpect(status().isInternalServerError());
     }
 }
