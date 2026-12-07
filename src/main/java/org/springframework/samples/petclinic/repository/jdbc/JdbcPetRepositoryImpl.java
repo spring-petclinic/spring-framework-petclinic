@@ -50,6 +50,8 @@ public class JdbcPetRepositoryImpl implements PetRepository {
 
     private final OwnerRepository ownerRepository;
 
+    // Repository implementations are isolated by mutually exclusive Spring profiles (jdbc, jpa, spring-data-jpa)
+    @SuppressWarnings("java:S9352")
     public JdbcPetRepositoryImpl(JdbcClient jdbcClient, DataSource dataSource, OwnerRepository ownerRepository) {
         this.jdbcClient = jdbcClient;
 
@@ -85,7 +87,7 @@ public class JdbcPetRepositoryImpl implements PetRepository {
     }
 
     @Override
-    public void save(Pet pet) {
+    public Pet save(Pet pet) {
         if (pet.isNew()) {
             Number newKey = this.insertPet.executeAndReturnKey(
                 createPetParameterSource(pet));
@@ -100,6 +102,7 @@ public class JdbcPetRepositoryImpl implements PetRepository {
                 .paramSource(createPetParameterSource(pet))
                 .update();
         }
+        return pet;
     }
 
     /**

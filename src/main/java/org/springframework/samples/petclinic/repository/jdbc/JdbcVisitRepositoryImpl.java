@@ -53,7 +53,7 @@ public class JdbcVisitRepositoryImpl implements VisitRepository {
 
 
     @Override
-    public void save(Visit visit) {
+    public Visit save(Visit visit) {
         if (visit.isNew()) {
             Number newKey = this.insertVisit.executeAndReturnKey(
                 createVisitParameterSource(visit));
@@ -61,6 +61,7 @@ public class JdbcVisitRepositoryImpl implements VisitRepository {
         } else {
             throw new UnsupportedOperationException("Visit update not supported");
         }
+        return visit;
     }
 
 

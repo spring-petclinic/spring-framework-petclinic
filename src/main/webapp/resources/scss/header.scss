@@ -36,14 +36,8 @@
   font-family: "montserratregular", sans-serif;
   text-shadow: none;
   font-size: 14px;
-
-/* line-height: 14px; */
   padding: 28px 20px;
-  transition: all 0.15s;
-  -webkit-transition: all 0.15s;
-  -moz-transition: all 0.15s;
-  -o-transition: all 0.15s;
-  -ms-transition: all 0.15s;
+  transition: color 0.15s, background-color 0.15s;
 }
 
 .navbar li > a {
@@ -55,7 +49,7 @@
   margin-bottom: 0;
 }
 .navbar li:hover > a {
-  color: #eeeeee;
+  color: #34302d;
   background-color: #6db33f;
 }
 

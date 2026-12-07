@@ -55,9 +55,10 @@ public interface OwnerRepository {
      * Save an <code>Owner</code> to the data store, either inserting or updating it.
      *
      * @param owner the <code>Owner</code> to save
+     * @return the saved <code>Owner</code>
      * @see BaseEntity#isNew
      */
-    void save(Owner owner);
+    Owner save(Owner owner);
 
 
 }

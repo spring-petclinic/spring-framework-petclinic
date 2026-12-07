@@ -24,6 +24,7 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotEmpty;
 import java.time.LocalDate;
+import java.time.ZoneId;
 
 /**
  * Simple JavaBean domain object representing a visit.
@@ -60,7 +61,7 @@ public class Visit extends BaseEntity {
      * Creates a new instance of Visit for the current date
      */
     public Visit() {
-        this.date = LocalDate.now();
+        this.date = LocalDate.now(ZoneId.systemDefault());
     }
 
 

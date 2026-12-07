@@ -87,31 +87,35 @@ public abstract class OneToManyResultSetExtractor<R, C, K> implements ResultSetE
 
 	public List<R> extractData(ResultSet rs) throws SQLException {
 		List<R> results = new ArrayList<>();
-		int row = 0;
-		boolean more = rs.next();
-		if (more) {
-			row++;
-		}
-		while (more) {
+		int row = nextRow(rs, 0);
+		while (row > 0) {
 			R root = rootMapper.mapRow(rs, row);
 			K primaryKey = mapPrimaryKey(rs);
 			if (mapForeignKey(rs) != null) {
-				while (more && primaryKey.equals(mapForeignKey(rs))) {
-					addChild(root, childMapper.mapRow(rs, row));
-					more = rs.next();
-					if (more) {
-						row++;
-					}
-				}
+				row = extractChildren(rs, root, primaryKey, row);
 			}
 			else {
-				more = rs.next();
-				if (more) {
-					row++;
-				}
+				row = nextRow(rs, row);
 			}
 			results.add(root);
 		}
+		validateExpectedResults(results);
+		return results;
+	}
+
+	private int extractChildren(ResultSet rs, R root, K primaryKey, int row) throws SQLException {
+		while (row > 0 && primaryKey.equals(mapForeignKey(rs))) {
+			addChild(root, childMapper.mapRow(rs, row));
+			row = nextRow(rs, row);
+		}
+		return row;
+	}
+
+	private int nextRow(ResultSet rs, int row) throws SQLException {
+		return rs.next() ? row + 1 : -1;
+	}
+
+	private void validateExpectedResults(List<R> results) {
 		if ((expectedResults == ExpectedResults.ONE_AND_ONLY_ONE || expectedResults == ExpectedResults.ONE_OR_NONE) &&
 				results.size() > 1) {
 			throw new IncorrectResultSizeDataAccessException(1, results.size());
@@ -120,7 +124,6 @@ public abstract class OneToManyResultSetExtractor<R, C, K> implements ResultSetE
 				results.isEmpty()) {
 			throw new IncorrectResultSizeDataAccessException(1, 0);
 		}
-		return results;
 	}
 
 	/**
