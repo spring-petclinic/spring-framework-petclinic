@@ -85,7 +85,7 @@ class OneToManyResultSetExtractorTests {
 
     @Test
     void shouldAcceptSingleRootForAllExpectedResultsModes() throws SQLException {
-        Object[][] singleRoot = new Object[][]{{1, "Alice", 1, "c1"}};
+        Object[][] singleRoot = {{1, "Alice", 1, "c1"}};
 
         for (ExpectedResults mode : ExpectedResults.values()) {
             List<TestRoot> results = new TestExtractor(mode).extractData(mockResultSet(singleRoot));
@@ -96,7 +96,7 @@ class OneToManyResultSetExtractorTests {
 
     @Test
     void shouldValidateMultipleRootsAccordingToExpectedResults() throws SQLException {
-        Object[][] twoRoots = new Object[][]{
+        Object[][] twoRoots = {
             {1, "Alice", 1, "c1"},
             {2, "Bob", null, null}
         };
