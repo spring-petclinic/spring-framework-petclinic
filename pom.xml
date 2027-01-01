@@ -51,7 +51,7 @@
         <hibernate.version>7.4.17.Final</hibernate.version>
         <hibernate-validator.version>9.2.0.Final</hibernate-validator.version>
         <hsqldb.version>2.7.4</hsqldb.version>
-        <h2database.version>2.5.252</h2database.version>
+        <h2database.version>2.6.260</h2database.version>
         <caffeine.version>3.2.4</caffeine.version>
 
         <!-- Logging -->
